@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apples Altersgruppen in SwiftUI · Apptheism</title>
+  <meta name="description" content="Kostenloses Swift-Package für regionale Altersabfragen auf iPhone, iPad und Mac. Mit zweisprachiger Demo und lokalen Testfällen.">
+  <meta name="theme-color" content="#fcfaf5">
+  <link rel="canonical" href="https://apptheism.github.io/age-compliance/de/">
+  <link rel="alternate" hreflang="en" href="https://apptheism.github.io/age-compliance/">
+  <link rel="alternate" hreflang="de" href="https://apptheism.github.io/age-compliance/de/">
+  <meta property="og:title" content="Apples Altersgruppen in SwiftUI · Apptheism">
+  <meta property="og:description" content="Kostenloses Swift-Package für regionale Altersabfragen auf iPhone, iPad und Mac. Mit zweisprachiger Demo und lokalen Testfällen.">
+  <meta property="og:image" content="https://apptheism.github.io/age-compliance/icon.png">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <header class="wrap">
+    <a class="wordmark" href="./"><img width="34" height="34" src="../icon.png" alt="">Apptheism</a>
+    <nav aria-label="Navigation">
+      <a class="jump" href="#install">Installation</a>
+      <a class="jump" href="#demo">Demo</a>
+      <a href="https://github.com/apptheism/age-compliance">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="lang" href="../" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="intro">
+        <a class="eyebrow release" href="https://github.com/apptheism/age-compliance/releases/tag/0.2.0-beta.2">Swift Package <span>·</span> 0.2.0-beta.2</a>
+        <h1 id="headline">Altersgruppen<br>in SwiftUI<span>.</span></h1>
+        <p class="lead">Apples regionale Anforderungen prüfen und die Altersgruppe nur bei Bedarf abfragen. Die App legt fest, welche Funktionen ein Mindestalter erfordern.</p>
+        <div class="action"><button class="primary" data-copy="package"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Paket-URL kopieren</span></button>
+          <a class="textlink" href="#install">Einbindung ansehen <span aria-hidden="true">↓</span></a>
+        </div>
+        <code id="package" class="url">https://github.com/apptheism/age-compliance.git</code>
+        <p class="compat">Auch für kommerzielle Apps kostenlos <b>·</b> iOS 18+ <b>·</b> iPadOS 18+ <b>·</b> macOS 15+</p>
+      </div>
+      <div class="visual">
+        <div aria-hidden="true" class="dial"><i></i><i></i><i></i><i></i></div>
+        <div class="phone"><img fetchpriority="high" src="../demo-de.png" width="1320" height="2868" alt="Simulierte Fotobearbeitung für 13–15 Jahre. Foto-Upload erlaubt, KI-Verarbeitung gesperrt."></div>
+      </div>
+    </section>
+    <section id="install" class="setup">
+      <div class="wrap pair">
+        <div>
+          <p class="eyebrow">01 &nbsp; / &nbsp; Swift Package Manager</p>
+          <h2>In Xcode einbinden.</h2>
+          <ol>
+            <li>Unter <strong>File → Add Package Dependencies</strong> die Paket-URL einfügen.</li>
+            <li>Unter <strong>Exact Version</strong> <code>0.2.0-beta.2</code> wählen und <code>ApptheismAgeCompliance</code> zum App-Target hinzufügen.</li>
+            <li>Unter Signing &amp; Capabilities <strong>Declared Age Range</strong> aktivieren. Den Modifier an der Hauptansicht einbinden.</li>
+          </ol>
+          <a class="textlink" href="https://github.com/apptheism/age-compliance/blob/main/Integration.md">Technische Anleitung lesen <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="editor">
+          <div class="bar"><span>LibraryRoot.swift</span><button data-copy="snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Code kopieren</span></button></div>
+          <pre><code id="snippet"><em>import</em> SwiftUI
+<em>import</em> ApptheismAgeCompliance
+
+<em>struct</em> <b>LibraryRoot</b>: View {
+    <em>@State private var</em> age = <b>AgeComplianceManager</b>()
+
+    <em>var</em> body: <em>some</em> View {
+        Text(<strong>"Library"</strong>)
+            .<b>ageCompliance</b>(age)
+    }
+}</code></pre>
+          <p><code>age.result</code> liefert Status und Systemanforderungen.</p>
+        </div>
+      </div>
+    </section>
+    <section id="demo" class="wrap pair lab" aria-label="Beispiel">
+      <div>
+        <p class="eyebrow">02 &nbsp; / &nbsp; Lokale Simulation</p>
+        <h2>Regeln ausprobieren.</h2>
+        <p>Eine simulierte Altersgruppe auswählen. In dieser Fotobearbeitung gilt für Uploads ein Mindestalter von 13 Jahren und für KI-Verarbeitung 16. Das sind Beispielwerte. Das SDK setzt standardmäßig keine Altersgrenzen.</p>
+        <a class="textlink" href="https://github.com/apptheism/age-compliance/releases/download/0.2.0-beta.2/ApptheismAgeCompliance-0.2.0-beta.2.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>Xcode-Demo laden <small>ZIP</small></a>
+      </div>
+      <div class="example">
+        <fieldset>
+          <legend>Simulierte Altersgruppe</legend>
+          <div class="ranges"><label><input type="radio" name="age" value="0" ><span>&lt; 13</span></label><label><input type="radio" name="age" value="13" checked><span>13–15</span></label><label><input type="radio" name="age" value="16" ><span>16–17</span></label><label><input type="radio" name="age" value="18" ><span>18+</span></label><label><input type="radio" name="age" value="-1" ><span>Unbekannt</span></label></div>
+        </fieldset>
+        <div class="decisions" aria-live="polite" aria-atomic="true">
+          <div>Foto-Upload <output class="pass" data-minimum="13">Erlaubt</output></div>
+          <div>KI-Verarbeitung <output data-minimum="16">Gesperrt</output></div>
+        </div>
+        <p>Nur simulierte Daten. Keine Apple-Abfrage und kein Upload.</p>
+      </div>
+    </section>
+    <section class="wrap notes">
+      <h2>Vor der Veröffentlichung</h2>
+      <div class="columns">
+        <div><h3>Systemversionen</h3><p>Gebaut mit Xcode 27.3. Vor Systemversion 26.4 liefert der Adapter keine Altersgruppe. Ein fehlendes Signal belegt keine Volljährigkeit.</p></div>
+        <div><h3>Datenschutz</h3><p>Das SDK hält Ergebnisse im Arbeitsspeicher. Es hat weder Tracking noch ein Backend. Apple-Dienste können das Netz nutzen. Bei Kontowechsel den Manager zurücksetzen.</p></div>
+        <div><h3>Aufgaben der App</h3><p>Die App regelt Käufe, Einwilligungen und Zugriff. Vor dem Einsatz mit einem Apple-Sandboxkonto testen. Die Integration allein garantiert keine Rechtskonformität.</p></div>
+      </div>
+      <p class="license">Die kostenlose Beta enthält ein unsigniertes XCFramework und anpassbare Beispiele. <a href="https://github.com/apptheism/age-compliance/blob/main/LICENSE">Lizenz</a> · <a href="https://github.com/apptheism/age-compliance/releases/tag/0.2.0-beta.2">Downloads und Prüfsummen</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <strong>© 2026 Apptheism</strong>
+    <div><a href="https://github.com/apptheism/age-compliance/issues">Fehler melden</a><a href="https://apptheism.de/impressum">Impressum</a><a href="https://apptheism.de/datenschutz">Datenschutz</a></div>
+    <small>Diese Seite nutzt keine Analysewerkzeuge. GitHub Pages speichert IP-Adressen zu Sicherheitszwecken. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages ↗</a></small>
+  </div></footer>
+</body>
+</html>

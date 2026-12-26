@@ -1,0 +1,210 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+// swift-module-flags: -target arm64-apple-ios18.0-simulator -enable-objc-interop -enable-library-evolution -language-mode 6 -O -enable-experimental-feature DebugDescriptionMacro -module-name ApptheismAgeCompliance
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+import DeclaredAgeRange
+import Foundation
+import Observation
+import Swift
+import SwiftUI
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_hasMissingDesignatedInitializers @_Concurrency::MainActor final public class AgeComplianceManager {
+  @_Concurrency::MainActor final public let configuration: ApptheismAgeCompliance::AgeComplianceConfiguration
+  @_Concurrency::MainActor convenience public init(configuration: ApptheismAgeCompliance::AgeComplianceConfiguration = .init())
+  @_Concurrency::MainActor final public var status: ApptheismAgeCompliance::AgeStatus {
+    get
+  }
+  @_Concurrency::MainActor final public var requirements: Swift::Set<ApptheismAgeCompliance::RegulatoryRequirement> {
+    get
+  }
+  @_Concurrency::MainActor final public var result: ApptheismAgeCompliance::AgeCheckResult {
+    get
+  }
+  @_Concurrency::MainActor final public func evaluate(_ rule: ApptheismAgeCompliance::FeatureRule) -> ApptheismAgeCompliance::FeatureDecision
+  @_Concurrency::MainActor final public func decision(for feature: ApptheismAgeCompliance::AgeFeature) -> ApptheismAgeCompliance::FeatureDecision
+  @_Concurrency::MainActor final public func allows(_ feature: ApptheismAgeCompliance::AgeFeature) -> Swift::Bool
+  @_Concurrency::MainActor final public func invalidate()
+  @_Concurrency::MainActor final public func check(using provider: any ApptheismAgeCompliance::AgeSignalProvider, force: Swift::Bool = false) async
+  @objc deinit
+}
+extension ApptheismAgeCompliance::AgeComplianceManager : nonisolated Observation::Observable {
+}
+@_Concurrency::MainActor @preconcurrency public struct AgeComplianceModifier : SwiftUICore::ViewModifier {
+  @_Concurrency::MainActor @preconcurrency public init(manager: ApptheismAgeCompliance::AgeComplianceManager)
+  @_Concurrency::MainActor @preconcurrency public func body(content: ApptheismAgeCompliance::AgeComplianceModifier.SwiftUICore::Content) -> some SwiftUICore::View
+  
+  public typealias Body = @_opaqueReturnTypeOf("$s22ApptheismAgeCompliance0bC8ModifierV4body7contentQr7SwiftUI05_ViewD8_ContentVyACG_tF", 0) __
+}
+extension SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public func ageCompliance(_ manager: ApptheismAgeCompliance::AgeComplianceManager) -> some SwiftUICore::View
+  
+}
+@_Concurrency::MainActor @preconcurrency public struct AgeComplianceView<Content> : SwiftUICore::View where Content : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public init(manager: ApptheismAgeCompliance::AgeComplianceManager, @SwiftUICore::ViewBuilder content: () -> Content)
+  @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s22ApptheismAgeCompliance0bC4ViewV4bodyQrvp", 0) __<Content>
+}
+@_Concurrency::MainActor @preconcurrency public struct AgeRestrictedFeatureView<Content> : SwiftUICore::View where Content : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public init(_ feature: ApptheismAgeCompliance::AgeFeature, manager: ApptheismAgeCompliance::AgeComplianceManager, @SwiftUICore::ViewBuilder content: @escaping () -> Content)
+  @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s22ApptheismAgeCompliance0B21RestrictedFeatureViewV4bodyQrvp", 0) __<Content>
+}
+@_Concurrency::MainActor @preconcurrency public struct AgeVerificationUnavailableView : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public let status: ApptheismAgeCompliance::AgeStatus
+  @_Concurrency::MainActor @preconcurrency public init(status: ApptheismAgeCompliance::AgeStatus = .unavailable)
+  @_Concurrency::MainActor @preconcurrency public var body: some SwiftUICore::View {
+    get
+  }
+  public typealias Body = @_opaqueReturnTypeOf("$s22ApptheismAgeCompliance0B27VerificationUnavailableViewV4bodyQrvp", 0) __
+}
+public enum AgeGroup : Swift::CaseIterable, Swift::Sendable {
+  case under13, age13to15, age16to17, adult, unknown
+  public static func == (a: ApptheismAgeCompliance::AgeGroup, b: ApptheismAgeCompliance::AgeGroup) -> Swift::Bool
+  public typealias AllCases = [ApptheismAgeCompliance::AgeGroup]
+  nonisolated public static var allCases: [ApptheismAgeCompliance::AgeGroup] {
+    get
+  }
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct AgeInterval : Swift::Sendable, Swift::Equatable {
+  public let lower: Swift::Int?
+  public let upper: Swift::Int?
+  public init(lower: Swift::Int?, upper: Swift::Int?)
+  public var group: ApptheismAgeCompliance::AgeGroup {
+    get
+  }
+  public func establishes(minimumAge: Swift::Int) -> Swift::Bool
+  public static func == (a: ApptheismAgeCompliance::AgeInterval, b: ApptheismAgeCompliance::AgeInterval) -> Swift::Bool
+}
+public struct AgeGates : Swift::Sendable, Swift::Equatable {
+  public let first: Swift::Int
+  public let second: Swift::Int?
+  public let third: Swift::Int?
+  public static let standard: ApptheismAgeCompliance::AgeGates
+  public init?(_ first: Swift::Int, _ second: Swift::Int? = nil, _ third: Swift::Int? = nil)
+  public static func == (a: ApptheismAgeCompliance::AgeGates, b: ApptheismAgeCompliance::AgeGates) -> Swift::Bool
+}
+public struct AgeSignal : Swift::Equatable, Swift::Sendable {
+  public let interval: ApptheismAgeCompliance::AgeInterval
+  public let confirmed: Swift::Bool
+  public let communicationLimited: Swift::Bool
+  public init(interval: ApptheismAgeCompliance::AgeInterval, confirmed: Swift::Bool = false, communicationLimited: Swift::Bool = false)
+  public static func == (a: ApptheismAgeCompliance::AgeSignal, b: ApptheismAgeCompliance::AgeSignal) -> Swift::Bool
+}
+public enum AgeFailure : Swift::Error, Swift::Equatable, Swift::Sendable {
+  case network, invalidAccount, invalidRequest, service
+  public static func == (a: ApptheismAgeCompliance::AgeFailure, b: ApptheismAgeCompliance::AgeFailure) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum AgeStatus : Swift::Equatable, Swift::Sendable {
+  case notChecked, checking
+  case notRequired
+  case received(ApptheismAgeCompliance::AgeSignal)
+  case declined, unavailable
+  case failed(ApptheismAgeCompliance::AgeFailure)
+  public var group: ApptheismAgeCompliance::AgeGroup {
+    get
+  }
+  public static func == (a: ApptheismAgeCompliance::AgeStatus, b: ApptheismAgeCompliance::AgeStatus) -> Swift::Bool
+}
+public enum RegulatoryRequirement : Swift::Hashable, Swift::Sendable {
+  case ageRange, parentalConsentForSignificantUpdate, adultNoticeForSignificantUpdate, unrecognized
+  public static func == (a: ApptheismAgeCompliance::RegulatoryRequirement, b: ApptheismAgeCompliance::RegulatoryRequirement) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum RegionAssessment : Swift::Equatable, Swift::Sendable {
+  case unavailable
+  case inconclusive(Swift::Set<ApptheismAgeCompliance::RegulatoryRequirement>)
+  case requirements(Swift::Set<ApptheismAgeCompliance::RegulatoryRequirement>)
+  public static func == (a: ApptheismAgeCompliance::RegionAssessment, b: ApptheismAgeCompliance::RegionAssessment) -> Swift::Bool
+}
+public enum AgeResponse : Swift::Equatable, Swift::Sendable {
+  case sharing(ApptheismAgeCompliance::AgeSignal)
+  case declined, unavailable
+  public static func == (a: ApptheismAgeCompliance::AgeResponse, b: ApptheismAgeCompliance::AgeResponse) -> Swift::Bool
+}
+public struct AgeCheckResult : Swift::Equatable, Swift::Sendable {
+  public let status: ApptheismAgeCompliance::AgeStatus
+  public let requirements: Swift::Set<ApptheismAgeCompliance::RegulatoryRequirement>
+  public static func == (a: ApptheismAgeCompliance::AgeCheckResult, b: ApptheismAgeCompliance::AgeCheckResult) -> Swift::Bool
+}
+@_Concurrency::MainActor public protocol AgeSignalProvider {
+  @_Concurrency::MainActor func assessRegion() async throws -> ApptheismAgeCompliance::RegionAssessment
+  @_Concurrency::MainActor func requestAgeRange(gates: ApptheismAgeCompliance::AgeGates) async throws -> ApptheismAgeCompliance::AgeResponse
+}
+extension ApptheismAgeCompliance::AgeComplianceManager {
+  @available(iOS 26, macOS 26, *)
+  @_Concurrency::MainActor final public func check(using action: DeclaredAgeRange::DeclaredAgeRangeAction, force: Swift::Bool = false) async
+}
+public enum AgeFeature : Swift::String, Swift::CaseIterable, Swift::Sendable {
+  case photoUpload, videoUpload, audioUpload, aiProcessing, healthDataProcessing
+  case analytics, personalizedAdvertising, inAppPurchases, subscriptions, socialFeatures, externalLinks
+  case localAudio, localScanning, offlinePlay, utility, videoAnalysis
+  public init?(rawValue: Swift::String)
+  public typealias AllCases = [ApptheismAgeCompliance::AgeFeature]
+  public typealias RawValue = Swift::String
+  nonisolated public static var allCases: [ApptheismAgeCompliance::AgeFeature] {
+    get
+  }
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public enum FeatureDecision : Swift::Equatable, Swift::Sendable {
+  case allowed, restricted, needsSignal, needsConfirmation, parentalControl, unconfigured
+  public static func == (a: ApptheismAgeCompliance::FeatureDecision, b: ApptheismAgeCompliance::FeatureDecision) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum MissingSignal : Swift::Hashable, Swift::Sendable {
+  case notRequired, declined, unavailable, network, failure, ambiguous
+  public static func == (a: ApptheismAgeCompliance::MissingSignal, b: ApptheismAgeCompliance::MissingSignal) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum FeatureRule : Swift::Equatable, Swift::Sendable {
+  case unrestricted
+  case blocked
+  case minimum(Swift::Int, confirmed: Swift::Bool = false)
+  case groups(Swift::Set<ApptheismAgeCompliance::AgeGroup>, allowWithoutSignal: Swift::Set<ApptheismAgeCompliance::MissingSignal> = [])
+  public static let adultOnly: ApptheismAgeCompliance::FeatureRule
+  public static func == (a: ApptheismAgeCompliance::FeatureRule, b: ApptheismAgeCompliance::FeatureRule) -> Swift::Bool
+}
+public struct AgeComplianceConfiguration : Swift::Sendable {
+  public var rules: [ApptheismAgeCompliance::AgeFeature : ApptheismAgeCompliance::FeatureRule]
+  public var gates: ApptheismAgeCompliance::AgeGates
+  public var cacheLifetime: Swift::Duration
+  public init(rules: [ApptheismAgeCompliance::AgeFeature : ApptheismAgeCompliance::FeatureRule] = [:], gates: ApptheismAgeCompliance::AgeGates = .standard, cacheLifetime: Swift::Duration = .seconds(3600))
+  public func decision(for feature: ApptheismAgeCompliance::AgeFeature, status: ApptheismAgeCompliance::AgeStatus) -> ApptheismAgeCompliance::FeatureDecision
+}
+extension ApptheismAgeCompliance::AgeComplianceManager : Swift::Sendable {}
+extension ApptheismAgeCompliance::AgeComplianceModifier : Swift::Sendable {}
+extension ApptheismAgeCompliance::AgeComplianceView : Swift::Sendable {}
+extension ApptheismAgeCompliance::AgeRestrictedFeatureView : Swift::Sendable {}
+extension ApptheismAgeCompliance::AgeVerificationUnavailableView : Swift::Sendable {}
+extension ApptheismAgeCompliance::AgeGroup : Swift::Equatable {}
+extension ApptheismAgeCompliance::AgeGroup : Swift::Hashable {}
+extension ApptheismAgeCompliance::AgeFailure : Swift::Hashable {}
+extension ApptheismAgeCompliance::AgeFeature : Swift::Equatable {}
+extension ApptheismAgeCompliance::AgeFeature : Swift::Hashable {}
+extension ApptheismAgeCompliance::AgeFeature : Swift::RawRepresentable {}
+extension ApptheismAgeCompliance::FeatureDecision : Swift::Hashable {}

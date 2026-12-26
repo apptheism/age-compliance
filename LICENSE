@@ -1,0 +1,27 @@
+ApptheismAgeCompliance Free SDK License
+
+Copyright (c) 2026 Jörg Klausewitz (Apptheism)
+
+Anyone may download, copy and use the compiled ApptheismAgeCompliance SDK
+free of charge to develop, test and distribute apps, including commercial
+apps, apps with subscriptions and apps with in-app purchases. This is a
+worldwide, non-exclusive, royalty-free license for this version of the SDK.
+
+The SDK may be embedded and distributed in those apps through app stores
+and other distribution channels. Normal build and distribution steps,
+including thinning and code signing, are permitted. Developers and their
+build services may keep copies for development and reproducible builds.
+
+The sample code, tests, package manifest and code snippets in the guides
+may be copied, modified and distributed in source or compiled form, including
+as part of commercial projects. No registration, license key, attribution
+screen or payment is required.
+
+This license does not grant rights to the private SDK implementation source
+code or to sell or redistribute the SDK as a standalone product. It does
+not limit rights under applicable law or the hosting platform's terms.
+All rights not expressly granted are reserved.
+
+The SDK is provided as is, without warranties to the extent allowed by law.
+No ongoing maintenance, support or regulatory compliance is guaranteed.
+Developers remain responsible for their apps and the use of age information.
