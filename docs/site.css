@@ -1,6 +1,6 @@
 :root {
-  --ink:#10243e; --navy:#132d4f; --paper:#fcfaf5; --line:#d6d8d6;
-  --gold:#ffba51; --bronze:#925100; --muted:#475970;
+  --ink:#10243e; --navy:#132d4f; --paper:#fff; --line:#d3dae2;
+  --orange:#ff8838; --accent:#ac3a00; --muted:#475970;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color:var(--ink); background:var(--paper);
   font:17px/1.58 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
@@ -9,13 +9,12 @@
 * {box-sizing:border-box}
 body,h1,h2,h3,p,pre,ol,fieldset {margin:0}
 main {overflow:clip}
-::selection {background:#ffe5a7;color:var(--ink)}
+::selection {background:#d5e6fc;color:var(--ink)}
 :focus-visible {outline:3px solid #2877cf;outline-offset:5px}
 a {color:inherit;text-underline-offset:4px}
 a:hover {text-decoration-thickness:2px}
 button,input {font:inherit;color:inherit;cursor:pointer}
 button {border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:650}
-svg {width:1.26em;height:1.26em;flex:none}
 code,pre,.eyebrow,.bar {font-family:var(--mono)}
 code {font-size:.875em;overflow-wrap:anywhere}
 .skip {position:absolute;top:-200px;left:8px;z-index:5;background:white;padding:10px}
@@ -24,42 +23,31 @@ code {font-size:.875em;overflow-wrap:anywhere}
 header,.wordmark,nav,.action,.textlink,.release,.bar,footer .wrap,footer .wrap>div,.decisions>div {display:flex;align-items:center}
 header {height:80px;justify-content:space-between;border-bottom:1px solid var(--line)}
 .wordmark,nav a,.release,.textlink,footer div div a {text-decoration:none}
-.wordmark {font-size:21px;font-weight:740;letter-spacing:-.8px;gap:11px}
-.wordmark img {border-radius:24%}
+.wordmark {font-size:25px;font-weight:760;letter-spacing:-1.1px}
 nav {font-size:15px;gap:clamp(16px,3vw,40px);font-weight:550}
 nav a:hover,.textlink:hover,footer div div a:hover {text-decoration:underline}
 .lang {border:1px solid #bac0c7;border-radius:20px;padding:6px 13px;font:650 13px var(--mono)}
 .hero,.pair {display:grid;align-items:center;grid-template-columns:1.25fr 1fr;gap:5%}
 .hero {padding-block:58px 70px}
 .intro {z-index:1;min-width:0}
-.eyebrow {color:var(--bronze);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow {color:var(--accent);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
 .release {gap:10px;width:fit-content;text-transform:none}
-.release:before {content:"";width:10px;height:10px;background:var(--gold);border-radius:2px;box-shadow:inset 0 0 0 1px #da8c24}
 .release:hover {text-decoration:underline}
 h1,h2,h3 {text-wrap:balance;font-weight:720}
 h1 {font-size:clamp(55px,5.75vw,77px);line-height:1.03;letter-spacing:-.048em;margin:23px 0}
-h1 span {color:#dc8006}
+h1 span {color:#e5520b}
 .lead {font-size:clamp(18px,1.52vw,21px);line-height:1.5;max-width:530px;letter-spacing:-.02em;color:var(--muted)}
 .action {gap:25px;margin:32px 0 15px;flex-wrap:wrap}
 .primary {background:var(--navy);color:white;min-width:221px;height:54px;padding:0 21px;border-radius:12px;box-shadow:0 3px 4px #10243e14;letter-spacing:-.01em;font-size:16px}
-.primary svg {color:var(--gold)}
 .primary:hover {background:#234772}
 .primary:active {transform:translateY(1px)}
-.textlink {width:fit-content;gap:8px;font-size:16px;letter-spacing:-.015em;font-weight:640}
-.textlink span {font-size:1.15em}
+.textlink {text-decoration:underline;text-underline-offset:4px;width:fit-content;gap:8px;font-size:16px;letter-spacing:-.015em;font-weight:640}
 .url {display:block;font-size:13px;letter-spacing:-.018em;color:#526174;user-select:all}
 .compat {font-size:13px;letter-spacing:-.01em;font-weight:520;margin-top:30px}
-.compat b {margin:0 4px;color:#946012}
+.compat b {margin:0 4px;color:#ac3a00}
 .visual {min-width:0;display:grid;place-items:center;position:relative;isolation:isolate}
 .phone {width:clamp(246px,21.1vw,282px);background:#070b0e;border:2px solid #67707a;padding:6px;border-radius:16% / 7.6%;box-shadow:0 1px 0 1px #070d18,0 30px 44px -19px #1a284352,0 7px 12px -6px #14213538}
 .phone img {display:block;border-radius:14% / 6.7%;width:100%;height:auto}
-.dial {position:absolute;z-index:-1;width:104%;aspect-ratio:1;border-radius:50%;background:#ffbf5d;border:1px solid #f1aa38;box-shadow:0 0 0 13px var(--paper),0 0 0 14px #e6d5bd}
-.dial:before,.dial:after {content:"";position:absolute;inset:4%;border:1px solid #bd750a75;border-radius:50%}
-.dial:after {inset:1%;background:repeating-conic-gradient(#97591285 0deg .32deg,transparent .32deg 5deg);mask:radial-gradient(closest-side,transparent 90%,#000 91%);border:none}
-.dial i {position:absolute;inset:13%;border:1px solid #c47a176e;border-radius:50%}
-.dial i:nth-child(2){inset:21%}
-.dial i:nth-child(3){inset:29%}
-.dial i:last-child {width:107%;height:1px;left:-3.5%;top:50%;background:#b9721e60;border:0;border-radius:0}
 .pair {padding-block:90px;grid-template-columns:.94fr 1.06fr;gap:7%}
 .pair>div {min-width:0}
 .setup {background:#eef1f4;border-block:1px solid #e0e4e6}
@@ -71,18 +59,18 @@ li strong {font-weight:640;color:var(--ink)}
 .pair .textlink {margin-top:24px}
 .editor {background:var(--ink);color:#eaf1f8;border-radius:19px;box-shadow:0 18px 34px -18px #12274350}
 .bar {justify-content:space-between;padding:11px 22px;color:#ced8e3;font-size:13px;border-bottom:1px solid #324760}
-.bar button {font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--gold);min-height:36px;padding:0}
+.bar button {font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--orange);min-height:36px;padding:0}
 .bar button:hover {color:white}
 pre {overflow:auto;white-space:pre-wrap;padding:21px 23px;font-size:clamp(13px,1.11vw,15.5px);line-height:1.65}
 pre code {font-size:inherit}
 pre em {color:#ffabb2;font-style:normal}
 pre b {color:#8ed8ff;font-weight:550}
-pre strong {color:#ffcc84;font-weight:500}
+pre strong {color:#ff984d;font-weight:500}
 .editor p {border-top:1px solid #324760;padding:17px 23px;color:#dbe5ed;font-size:14px}
-.editor p code {color:var(--gold);font-size:14px}
+.editor p code {color:var(--orange);font-size:14px}
 .lab p:not(.eyebrow),.columns p,.license {color:var(--muted)}
 .textlink small {font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}
-.example {background:white;border:1px solid #d6d5d0;border-radius:19px;padding:30px}
+.example {background:white;border:1px solid #d3dae2;border-radius:19px;padding:30px}
 fieldset {border:0;padding:0;min-width:0}
 legend {font-size:15px;font-weight:620;padding:0}
 .ranges {display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
@@ -90,15 +78,12 @@ legend {font-size:15px;font-weight:620;padding:0}
 .ranges input {position:absolute;opacity:0;width:100%;height:100%;margin:0}
 .ranges span {display:block;padding:11px 9px;border-radius:10px;text-align:center;background:#f0f2f4;font-size:15px;font-weight:600;white-space:nowrap;line-height:1.45}
 .ranges input:hover+span {box-shadow:inset 0 0 0 1px #9ca8b5}
-.ranges input:checked+span {background:var(--gold);color:var(--ink)}
+.ranges input:checked+span {background:var(--orange);color:var(--ink)}
 .ranges input:focus-visible+span {outline:3px solid #2877cf;outline-offset:2px}
 .decisions>div {justify-content:space-between;gap:12px;font-weight:560;padding-block:15px;border-bottom:1px solid #e4e6e9}
-output {color:#924600;font-weight:650;font-size:15px;text-align:right}
-output:before {content:"× ";font-weight:bold}
+output {color:#a53600;font-weight:650;font-size:15px;text-align:right}
 output.pass {color:#075b85}
-output.pass:before {content:"✓ "}
 output.unknown {color:var(--muted)}
-output.unknown:before {content:"? "}
 .example p {margin-top:17px;font-size:14px}
 .notes {border-top:1px solid var(--line);padding-block:55px 70px}
 .columns {display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-block:36px}
@@ -121,7 +106,7 @@ footer small {flex-basis:100%;color:#c6d3e2;font-size:12px}
   .wrap {width:min(90%,600px)}
   header {height:71px}
   nav .jump {display:none}
-  .wordmark {font-size:19px;gap:8px}
+  .wordmark {font-size:22px}
   .hero,.pair,.columns {grid-template-columns:1fr;gap:37px}
   .hero {padding-block:48px 56px}
   h1 {font-size:clamp(39px,10.8vw,65px);margin:18px 0}
@@ -131,7 +116,6 @@ footer small {flex-basis:100%;color:#c6d3e2;font-size:12px}
   .compat {margin-top:18px}
   .visual {margin-top:4px}
   .phone {width:min(64%,267px)}
-  .dial {width:min(105%,460px)}
   .pair,.notes {padding-block:52px}
   .columns {gap:26px;margin-block:28px}
   .editor pre{padding:18px;font-size:clamp(10.3px,2.6vw,14px);white-space:pre-wrap;overflow-wrap:anywhere}

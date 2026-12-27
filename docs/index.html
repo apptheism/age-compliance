@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apple age ranges in SwiftUI · Apptheism</title>
   <meta name="description" content="A free Swift package for regional age-range checks on iPhone, iPad and Mac. Try the bilingual demo without a live Apple request.">
-  <meta name="theme-color" content="#fcfaf5">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://apptheism.github.io/age-compliance/">
   <link rel="alternate" hreflang="en" href="https://apptheism.github.io/age-compliance/">
   <link rel="alternate" hreflang="de" href="https://apptheism.github.io/age-compliance/de/">
@@ -15,24 +15,24 @@
   <meta property="og:url" content="https://apptheism.github.io/age-compliance/">
   <meta property="og:site_name" content="Apptheism">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="https://apptheism.github.io/age-compliance/preview-en.png">
+  <meta property="og:image" content="https://apptheism.github.io/age-compliance/swiftui-en.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Age checks in SwiftUI with Apptheism’s free Swift package. The demo allows photo uploads and restricts AI processing for ages 13–15.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./icon.png">
-  <link rel="stylesheet" href="./site.css">
-  <script defer src="./site.js"></script>
+  <link rel="icon" href="./initial.svg">
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script defer src="./site.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
-    <a class="wordmark" href="./"><img width="34" height="34" src="./icon.png" alt="">Apptheism</a>
+    <a class="wordmark" href="./">Apptheism</a>
     <nav aria-label="Navigation">
       <a class="jump" href="#install">Get started</a>
       <a class="jump" href="#demo">Demo</a>
-      <a href="https://github.com/apptheism/age-compliance">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/apptheism/age-compliance">GitHub</a>
       <a class="lang" href="./de/" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
     </nav>
   </header>
@@ -42,14 +42,13 @@
         <a class="eyebrow release" href="https://github.com/apptheism/age-compliance/releases/tag/0.2.0-beta.2">Swift Package <span>·</span> 0.2.0-beta.2</a>
         <h1 id="headline">Apple age ranges<br>in SwiftUI<span>.</span></h1>
         <p class="lead">Check Apple's regional requirements and request an age range only when required. Choose which features need a minimum age.</p>
-        <div class="action"><button class="primary" data-copy="package"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Copy package URL</span></button>
-          <a class="textlink" href="#install">View setup <span aria-hidden="true">↓</span></a>
+        <div class="action"><button class="primary" data-copy="package"><span>Copy package URL</span></button>
+          <a class="textlink" href="#install">View setup</a>
         </div>
         <code id="package" class="url">https://github.com/apptheism/age-compliance.git</code>
         <p class="compat">Free for commercial apps <b>·</b> iOS 18+ <b>·</b> iPadOS 18+ <b>·</b> macOS 15+</p>
       </div>
       <div class="visual">
-        <div aria-hidden="true" class="dial"><i></i><i></i><i></i><i></i></div>
         <div class="phone"><img fetchpriority="high" src="./demo-en.png" width="1320" height="2868" alt="Photo editor simulation for ages 13–15. Photo upload allowed, AI processing restricted."></div>
       </div>
     </section>
@@ -63,10 +62,10 @@
             <li>Choose <strong>Exact Version</strong> <code>0.2.0-beta.2</code> and add <code>ApptheismAgeCompliance</code> to the app target.</li>
             <li>Enable <strong>Declared Age Range</strong> under Signing &amp; Capabilities. Attach the modifier to the root view.</li>
           </ol>
-          <a class="textlink" href="https://github.com/apptheism/age-compliance/blob/main/Integration.md">Read the integration guide <span aria-hidden="true">↗</span></a>
+          <a class="textlink" href="https://github.com/apptheism/age-compliance/blob/main/Integration.md">Read the integration guide</a>
         </div>
         <div class="editor">
-          <div class="bar"><span>LibraryRoot.swift</span><button data-copy="snippet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg><span>Copy code</span></button></div>
+          <div class="bar"><span>LibraryRoot.swift</span><button data-copy="snippet"><span>Copy code</span></button></div>
           <pre><code id="snippet"><em>import</em> SwiftUI
 <em>import</em> ApptheismAgeCompliance
 
@@ -87,7 +86,7 @@
         <p class="eyebrow">02 &nbsp; / &nbsp; Local simulation</p>
         <h2>Try a sample rule.</h2>
         <p>Select a simulated age range. In this photo editor, uploads require a minimum age of 13 and AI processing requires 16. These are sample settings. The SDK sets no limits by default.</p>
-        <a class="textlink" href="https://github.com/apptheism/age-compliance/releases/download/0.2.0-beta.2/ApptheismAgeCompliance-0.2.0-beta.2.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>Download the Xcode demo <small>ZIP</small></a>
+        <a class="textlink" href="https://github.com/apptheism/age-compliance/releases/download/0.2.0-beta.2/ApptheismAgeCompliance-0.2.0-beta.2.zip">Download the Xcode demo <small>ZIP</small></a>
       </div>
       <div class="example">
         <fieldset>
@@ -114,7 +113,7 @@
   <footer><div class="wrap">
     <strong>© 2026 Apptheism</strong>
     <div><a href="https://github.com/apptheism/age-compliance/issues">Report an issue</a><a href="https://apptheism.de/impressum">Legal notice</a><a href="https://apptheism.de/datenschutz">Privacy</a></div>
-    <small>This site uses no analytics. GitHub Pages records IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages ↗</a></small>
+    <small>This site uses no analytics. GitHub Pages records IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a></small>
   </div></footer>
 </body>
 </html>

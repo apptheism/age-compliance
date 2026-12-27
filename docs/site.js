@@ -26,7 +26,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     clearTimeout(timer)
     try {
       await navigator.clipboard.writeText(target.textContent)
-      label.textContent = de ? 'Kopiert ✓' : 'Copied ✓'
+      label.textContent = de ? 'Kopiert' : 'Copied'
     } catch {
       const selection = getSelection()
       const range = document.createRange()
