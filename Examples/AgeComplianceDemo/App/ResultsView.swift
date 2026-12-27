@@ -30,7 +30,7 @@ private struct FeatureRow: View {
     if result.allowed {
       return appearance == .dark ? .cyan : Color(red: 0, green: 0.35, blue: 0.68)
     }
-    return appearance == .dark ? Ink.gold : Color(red: 0.63, green: 0.27, blue: 0.04)
+    return .primary
   }
 
   var body: some View {

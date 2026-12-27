@@ -10,11 +10,11 @@ struct AgeComplianceDemoApp: App {
 
 enum Ink {
   static let navy = Color(red: 0.075, green: 0.117, blue: 0.20)
-  static let gold = Color(red: 1.0, green: 0.71, blue: 0.32)
+  static let highlight = Color(red: 0.50, green: 0.77, blue: 1)
   static let tint = Color(
     uiColor: UIColor { style in
       style.userInterfaceStyle == .dark
-        ? UIColor(red: 1, green: 0.72, blue: 0.36, alpha: 1)
+        ? UIColor(red: 0.50, green: 0.77, blue: 1, alpha: 1)
         : UIColor(red: 0.10, green: 0.22, blue: 0.4, alpha: 1)
     })
 }
@@ -94,9 +94,7 @@ struct Dashboard: View {
     .tint(Ink.tint)
     .overlay {
       if phase == .background && session.source == .apple {
-        Ink.navy.ignoresSafeArea().overlay {
-          Image(systemName: "checkmark.shield.fill").font(.largeTitle).foregroundStyle(Ink.gold)
-        }
+        Ink.navy.ignoresSafeArea()
       }
     }
     .sheet(isPresented: $showingInfo) { InformationView() }
@@ -146,7 +144,7 @@ struct ProfileBanner: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Ink.navy)
                 .frame(width: iconSize, height: iconSize)
-                .background(Ink.gold, in: RoundedRectangle(cornerRadius: 15))
+                .background(Ink.highlight, in: RoundedRectangle(cornerRadius: 15))
             }
             VStack(alignment: .leading, spacing: 3) {
               Text("App profile")
@@ -176,9 +174,9 @@ struct ProfileBanner: View {
       Rectangle().fill(.white.opacity(0.18)).frame(height: 1)
       HStack(spacing: 9) {
         if session.status == .checking {
-          ProgressView().tint(Ink.gold)
+          ProgressView().tint(Ink.highlight)
         } else {
-          Image(systemName: session.status.symbol).foregroundStyle(Ink.gold)
+          Image(systemName: session.status.symbol).foregroundStyle(Ink.highlight)
         }
         Text(session.status.summary)
           .font(.subheadline.weight(.medium)).foregroundStyle(.white)
@@ -207,7 +205,7 @@ private struct ProgressRing: View {
       Circle().stroke(.white.opacity(0.19), lineWidth: 4)
       Circle()
         .trim(from: 0, to: pending || total == 0 ? 0 : CGFloat(count) / CGFloat(total))
-        .stroke(Ink.gold, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+        .stroke(Ink.highlight, style: StrokeStyle(lineWidth: 4, lineCap: .round))
         .rotationEffect(.degrees(-90))
       VStack(spacing: 0) {
         Text(verbatim: pending ? "–" : "\(count)/\(total)")

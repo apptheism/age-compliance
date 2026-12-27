@@ -119,7 +119,7 @@ struct SimulationPanel: View {
               .foregroundStyle(selected ? Ink.navy : Color.primary)
               .frame(maxWidth: .infinity, minHeight: 44)
               .background(
-                selected ? Ink.gold : Color(uiColor: .tertiarySystemFill),
+                selected ? Ink.highlight : Color(uiColor: .tertiarySystemFill),
                 in: RoundedRectangle(cornerRadius: 12, style: .continuous))
           }
           .buttonStyle(.plain)
@@ -215,7 +215,7 @@ private struct AppleAction: View {
         .font(.headline)
         .foregroundStyle(Ink.navy)
     }
-    .tint(Ink.gold)
+    .tint(Ink.highlight)
     .buttonStyle(.borderedProminent)
     .controlSize(.large)
     .accessibilityIdentifier("appleCheck")

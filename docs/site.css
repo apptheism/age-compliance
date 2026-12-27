@@ -1,6 +1,6 @@
 :root {
   --ink:#10243e; --navy:#132d4f; --paper:#fff; --line:#d3dae2;
-  --orange:#ff8838; --accent:#ac3a00; --muted:#475970;
+  --highlight:#80c4ff; --accent:#1658a5; --muted:#475970;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color:var(--ink); background:var(--paper);
   font:17px/1.58 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
@@ -35,7 +35,7 @@ nav a:hover,.textlink:hover,footer div div a:hover {text-decoration:underline}
 .release:hover {text-decoration:underline}
 h1,h2,h3 {text-wrap:balance;font-weight:720}
 h1 {font-size:clamp(55px,5.75vw,77px);line-height:1.03;letter-spacing:-.048em;margin:23px 0}
-h1 span {color:#e5520b}
+h1 span {color:var(--accent)}
 .lead {font-size:clamp(18px,1.52vw,21px);line-height:1.5;max-width:530px;letter-spacing:-.02em;color:var(--muted)}
 .action {gap:25px;margin:32px 0 15px;flex-wrap:wrap}
 .primary {background:var(--navy);color:white;min-width:221px;height:54px;padding:0 21px;border-radius:12px;box-shadow:0 3px 4px #10243e14;letter-spacing:-.01em;font-size:16px}
@@ -44,7 +44,7 @@ h1 span {color:#e5520b}
 .textlink {text-decoration:underline;text-underline-offset:4px;width:fit-content;gap:8px;font-size:16px;letter-spacing:-.015em;font-weight:640}
 .url {display:block;font-size:13px;letter-spacing:-.018em;color:#526174;user-select:all}
 .compat {font-size:13px;letter-spacing:-.01em;font-weight:520;margin-top:30px}
-.compat b {margin:0 4px;color:#ac3a00}
+.compat b {margin:0 4px;color:#1658a5}
 .visual {min-width:0;display:grid;place-items:center;position:relative;isolation:isolate}
 .phone {width:clamp(246px,21.1vw,282px);background:#070b0e;border:2px solid #67707a;padding:6px;border-radius:16% / 7.6%;box-shadow:0 1px 0 1px #070d18,0 30px 44px -19px #1a284352,0 7px 12px -6px #14213538}
 .phone img {display:block;border-radius:14% / 6.7%;width:100%;height:auto}
@@ -59,15 +59,15 @@ li strong {font-weight:640;color:var(--ink)}
 .pair .textlink {margin-top:24px}
 .editor {background:var(--ink);color:#eaf1f8;border-radius:19px;box-shadow:0 18px 34px -18px #12274350}
 .bar {justify-content:space-between;padding:11px 22px;color:#ced8e3;font-size:13px;border-bottom:1px solid #324760}
-.bar button {font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--orange);min-height:36px;padding:0}
+.bar button {font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--highlight);min-height:36px;padding:0}
 .bar button:hover {color:white}
 pre {overflow:auto;white-space:pre-wrap;padding:21px 23px;font-size:clamp(13px,1.11vw,15.5px);line-height:1.65}
 pre code {font-size:inherit}
-pre em {color:#ffabb2;font-style:normal}
+pre em {color:#b5cced;font-style:normal}
 pre b {color:#8ed8ff;font-weight:550}
-pre strong {color:#ff984d;font-weight:500}
+pre strong {color:#fff;font-weight:500}
 .editor p {border-top:1px solid #324760;padding:17px 23px;color:#dbe5ed;font-size:14px}
-.editor p code {color:var(--orange);font-size:14px}
+.editor p code {color:var(--highlight);font-size:14px}
 .lab p:not(.eyebrow),.columns p,.license {color:var(--muted)}
 .textlink small {font:12px var(--mono);letter-spacing:.08em;color:var(--muted)}
 .example {background:white;border:1px solid #d3dae2;border-radius:19px;padding:30px}
@@ -78,10 +78,10 @@ legend {font-size:15px;font-weight:620;padding:0}
 .ranges input {position:absolute;opacity:0;width:100%;height:100%;margin:0}
 .ranges span {display:block;padding:11px 9px;border-radius:10px;text-align:center;background:#f0f2f4;font-size:15px;font-weight:600;white-space:nowrap;line-height:1.45}
 .ranges input:hover+span {box-shadow:inset 0 0 0 1px #9ca8b5}
-.ranges input:checked+span {background:var(--orange);color:var(--ink)}
+.ranges input:checked+span {background:var(--highlight);color:var(--ink)}
 .ranges input:focus-visible+span {outline:3px solid #2877cf;outline-offset:2px}
 .decisions>div {justify-content:space-between;gap:12px;font-weight:560;padding-block:15px;border-bottom:1px solid #e4e6e9}
-output {color:#a53600;font-weight:650;font-size:15px;text-align:right}
+output {color:var(--ink);font-weight:650;font-size:15px;text-align:right}
 output.pass {color:#075b85}
 output.unknown {color:var(--muted)}
 .example p {margin-top:17px;font-size:14px}
