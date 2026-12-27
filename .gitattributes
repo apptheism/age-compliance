@@ -1,2 +1,5 @@
-# Preserve framework files byte for byte, including generated interfaces.
-ApptheismAgeCompliance.xcframework/** binary
+# The XCFramework is a build product, including its generated Swift and Objective-C headers.
+ApptheismAgeCompliance.xcframework/** binary linguist-generated=true
+
+# This package includes a working SwiftUI app and Swift tests in Examples.
+Examples/AgeComplianceDemo/**/*.swift -linguist-documentation -linguist-vendored
