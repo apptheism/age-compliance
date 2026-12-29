@@ -1,5 +1,8 @@
 # ApptheismAgeCompliance
 
+[![Swift-Versionen](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fapptheism%2Fage-compliance%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/apptheism/age-compliance)
+[![Plattformen](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fapptheism%2Fage-compliance%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/apptheism/age-compliance)
+
 **Apples Altersgruppen in SwiftUI für iPhone, iPad und Mac.** Das kostenlose Swift-Package prüft Apples regionale Anforderungen. Es fragt eine Altersgruppe nur ab, wenn Apple diese Anforderung meldet. Die App entscheidet, wie sie mit dem Ergebnis umgeht.
 
 [English](README.md) · [Website](https://apptheism.github.io/age-compliance/de/) · [Technische Anleitung](Integration.md) · [Lizenz](LICENSE)
